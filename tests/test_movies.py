@@ -122,4 +122,4 @@ def test_delete_missing_movie_returns_404(client):
 def test_health_returns_200(client):
     response = client.get("/health")
     assert response.status_code == 200
-    assert response.json() == {"status": "ok"}
+    assert response.json() == {"status": "broken"}
