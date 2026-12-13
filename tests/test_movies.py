@@ -115,8 +115,6 @@ def test_delete_movie_returns_204_and_removes_it(client, sample_movie):
 
 
 def test_delete_missing_movie_returns_404(client):
-  
-  def test_delete_missing_movie_returns_404(client):
     assert client.delete(f"{BASE}/999").status_code == 404
 
 def test_health_returns_200(client):
