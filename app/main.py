@@ -44,7 +44,7 @@ app.include_router(movies.router)
 @app.get("/", include_in_schema=False)
 def root():
     """Tiny landing response pointing developers to the docs."""
-    return {"name": "Movie Watchlist API", "docs": "/docs", "version": "1.0.0"}
+        return {"name": "Movie Watchlist API", "docs": "/docs", "version": "1.0.1"}
 
 @app.get("/health", include_in_schema=False)
 def health():
