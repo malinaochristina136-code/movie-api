@@ -21,3 +21,19 @@ pytest -v                          # run the unit tests
 Documentation
 - [User Guide](USER_GUIDE.md): overview, architecture diagram, setup, design choices
 - [OpenAPI spec](docs/openapi.json): the API contract (also live at `/docs` and `/openapi.json`)
+
+
+## CI/CD Pipeline
+
+**Tools:** GitHub Actions (CI/CD) + Render (deployment target, Docker).
+
+**Live URL:** https://movie-api-wetf.onrender.com
+
+**Manual trigger:** GitHub repo → Actions → CI/CD → Run workflow.
+
+**What the pipeline does:**
+Push to main → Install dependencies → Run tests (pytest) → Build Docker image → Push image to GHCR → Trigger Render deploy → Health check (GET /health)
+
+- If any test fails, the pipeline stops and nothing is deployed.
+- Deployment only runs on the `main` branch.
+- Pushes to `feature/*` branches run build and tests only.
